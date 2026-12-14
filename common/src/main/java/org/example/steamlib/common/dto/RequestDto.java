@@ -1,4 +1,4 @@
-package dto;
+package org.example.steamlib.common.dto;
 
 import com.google.gson.JsonElement;
 

@@ -1,7 +1,7 @@
-package api.imp;
+package org.example.steamlib.server.api.impl;
 
-import api.SteamApi;
-import api.SteamGameSummary;
+import org.example.steamlib.server.api.SteamApi;
+import org.example.steamlib.server.api.SteamGameSummary;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 

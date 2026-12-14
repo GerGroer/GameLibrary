@@ -1,4 +1,4 @@
-package api;
+package org.example.steamlib.server.api;
 
 import java.util.Optional;
 

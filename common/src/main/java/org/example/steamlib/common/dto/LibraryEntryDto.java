@@ -1,9 +1,9 @@
-package dto;
+package org.example.steamlib.common.dto;
 
 public record LibraryEntryDto(
         int gameId,
         String gameTitle,
-        String status,
+        LibraryStatus status,
         Integer rating,
         String notes
 ) {}

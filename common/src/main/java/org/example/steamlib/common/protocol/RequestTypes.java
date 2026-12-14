@@ -1,4 +1,4 @@
-package protocol;
+package org.example.steamlib.common.protocol;
 
 public final class RequestTypes {
     public static final String SEARCH_GAMES = "SEARCH_GAMES";

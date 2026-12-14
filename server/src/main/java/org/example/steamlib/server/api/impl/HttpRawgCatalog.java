@@ -1,10 +1,10 @@
-package api.imp;
+package org.example.steamlib.server.api.impl;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import api.RawgCatalog;
-import api.RawgGameDetails;
+import org.example.steamlib.server.api.RawgCatalog;
+import org.example.steamlib.server.api.RawgGameDetails;
 
 import java.net.URI;
 import java.net.URLEncoder;

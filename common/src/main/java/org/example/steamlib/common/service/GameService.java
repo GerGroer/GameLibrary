@@ -1,7 +1,7 @@
-package service;
+package org.example.steamlib.common.service;
 
-import dto.GameDto;
-import dto.LibraryEntryDto;
+import org.example.steamlib.common.dto.GameDto;
+import org.example.steamlib.common.dto.LibraryEntryDto;
 
 import java.util.List;
 

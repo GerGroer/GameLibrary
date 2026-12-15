@@ -1,0 +1,8 @@
+# RAWG: https://rawg.io/apidocs
+rawg.api-key=
+
+# Steam Web API: https://steamcommunity.com/dev
+steam.api-key=
+
+# Сервер
+server.port=5555

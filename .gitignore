@@ -27,3 +27,6 @@ replay_pid*
 # --- ОС ---
 Thumbs.db
 .DS_Store
+
+# --- Файлы настроек ---
+application.properties

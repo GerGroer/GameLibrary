@@ -1,6 +1,7 @@
 package org.example.steamlib.server;
 
 import org.example.steamlib.common.service.GameService;
+import org.example.steamlib.server.api.RawgCatalog;
 import org.example.steamlib.server.api.SteamApi;
 import org.example.steamlib.server.api.impl.HttpRawgCatalog;
 import org.example.steamlib.server.api.impl.HttpSteamApi;
@@ -14,10 +15,10 @@ import org.example.steamlib.server.service.impl.GameServiceImpl;
 import org.example.steamlib.server.service.impl.LibraryServiceImpl;
 
 public class ServiceFactory {
-    public static GameService createGameService() {
+    public static GameService createGameService( String rawgApiKey, String steamApiKey) {
         // --- внешние API ---
-        SteamApi steamApi = new HttpSteamApi("Steam_API_KEY");
-        HttpRawgCatalog rawg = new HttpRawgCatalog("RAWG_API_KEY");
+        RawgCatalog rawg = new HttpRawgCatalog(rawgApiKey);
+        SteamApi steamApi = new HttpSteamApi(steamApiKey);
 
         // --- матчинг ---
         GameMatcher matcher = new StrictTitleMatcher(rawg);

@@ -1,7 +1,7 @@
 package org.example.steamlib.server.model;
 
 public class Game {
-    private Integer id;
+    private int id;
     private Integer rawgId;
     private Integer steamAppId;
     private String title;
@@ -18,8 +18,8 @@ public class Game {
         this.title = title;
     }
 
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
     public Integer getRawgId() { return rawgId; }
     public void setRawgId(Integer rawgId) { this.rawgId = rawgId; }

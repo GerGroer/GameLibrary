@@ -2,6 +2,7 @@ package org.example.steamlib.common.service;
 
 import org.example.steamlib.common.dto.GameDto;
 import org.example.steamlib.common.dto.LibraryEntryDto;
+import org.example.steamlib.common.dto.LibraryStatus;
 
 import java.util.List;
 
@@ -18,10 +19,10 @@ public interface GameService {
     List<LibraryEntryDto> getLibrary(int userId);
 
     /** Добавить игру в библиотеку. Возвращает запись в актуальном виде. */
-    LibraryEntryDto addToLibrary(int userId, int gameId, String status);
+    LibraryEntryDto addToLibrary(int userId, int gameId, LibraryStatus status);
 
     /** Изменить статус записи библиотеки. */
-    void updateEntryStatus(int userId, int gameId, String newStatus);
+    void updateEntryStatus(int userId, int gameId, LibraryStatus newStatus);
 
     /** Поставить/изменить оценку игре. */
     void rateGame(int userId, int gameId, int rating);

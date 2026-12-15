@@ -3,11 +3,11 @@ package org.example.steamlib.server.model;
 import java.time.LocalDateTime;
 
 public class LibraryEntry {
-    private Integer id;
-    private Integer userId;
-    private Game game;
+    private int id;
+    private int userId;
+    private int gameId;
     private GameStatus status;
-    private Integer playtimeMinutes;
+    private int playtimeMinutes;
     private Integer personalRating;
     private String notes;
     private LocalDateTime addedAt;
@@ -16,27 +16,39 @@ public class LibraryEntry {
         // пустой конструктор — для Gson/мапперов
     }
 
-    public LibraryEntry(int userId, Game game, GameStatus status) {
+    public LibraryEntry(int id, int userId, int gameId,
+                        GameStatus status, int playtimeMinutes,
+                        Integer personalRating, String notes,
+                        LocalDateTime addedAt) {
+        this.id = id;
         this.userId = userId;
-        this.game = game;
+        this.gameId = gameId;
         this.status = status;
-        this.addedAt = LocalDateTime.now();
+        this.playtimeMinutes = playtimeMinutes;
+        this.personalRating = personalRating;
+        this.notes = notes;
+        this.addedAt = addedAt;
     }
 
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public Integer getUserId() { return userId; }
-    public void setUserId(Integer userId) { this.userId = userId; }
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
 
-    public Game getGame() { return game; }
-    public void setGame(Game game) { this.game = game; }
+    public int getGameId() {
+        return gameId;
+    }
+
+    public void setGameId(int gameId) {
+        this.gameId = gameId;
+    }
 
     public GameStatus getStatus() { return status; }
     public void setStatus(GameStatus status) { this.status = status; }
 
-    public Integer getPlaytimeMinutes() { return playtimeMinutes; }
-    public void setPlaytimeMinutes(Integer playtimeMinutes) { this.playtimeMinutes = playtimeMinutes; }
+    public int getPlaytimeMinutes() { return playtimeMinutes; }
+    public void setPlaytimeMinutes(int playtimeMinutes) { this.playtimeMinutes = playtimeMinutes; }
 
     public Integer getPersonalRating() { return personalRating; }
     public void setPersonalRating(Integer personalRating) { this.personalRating = personalRating; }

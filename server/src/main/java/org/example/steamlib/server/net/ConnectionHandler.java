@@ -78,8 +78,11 @@ public class ConnectionHandler implements Runnable {
             }
             case "IMPORT_STEAM": {
                 SteamIdPayload p = gson.fromJson(payload, SteamIdPayload.class);
-                gameService.importSteamLibrary(p.steamId());
-                return ResponseDto.ok(null);
+                return ResponseDto.ok(gson.toJsonTree(gameService.importSteamLibrary(p.steamId())));
+            }
+            case "ENSURE_USER": {
+                SteamIdPayload p = gson.fromJson(payload, SteamIdPayload.class);
+                return ResponseDto.ok(gson.toJsonTree(gameService.ensureUser(p.steamId())));
             }
             default:
                 return ResponseDto.error("Неизвестный тип запроса: " + request.type());

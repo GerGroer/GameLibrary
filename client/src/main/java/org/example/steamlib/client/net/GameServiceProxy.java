@@ -53,11 +53,22 @@ public class GameServiceProxy implements GameService, AutoCloseable {
     }
 
     @Override
-    public void importSteamLibrary(String steamId) {
-        roundTrip("IMPORT_STEAM", new SteamIdPayload(steamId));
+    public UserDto ensureUser(String steamId) {
+        return userCall("ENSURE_USER", new SteamIdPayload(steamId));
+    }
+
+    @Override
+    public UserDto importSteamLibrary(String steamId) {
+        return userCall("IMPORT_STEAM", new SteamIdPayload(steamId));
     }
 
     // --- служебное ---
+
+    private UserDto userCall(String type, SteamIdPayload payload) {
+        ResponseDto r = roundTrip(type, payload);
+        return r.getData() == null || r.getData().isJsonNull()
+                ? null : gson.fromJson(r.getData(), UserDto.class);
+    }
 
     private ResponseDto roundTrip(String type, Object payload) {
         RequestDto request = new RequestDto(type, gson.toJsonTree(payload));

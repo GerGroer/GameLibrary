@@ -3,6 +3,7 @@ package org.example.steamlib.server.service.impl;
 import org.example.steamlib.common.dto.GameDto;
 import org.example.steamlib.common.dto.LibraryEntryDto;
 import org.example.steamlib.common.dto.LibraryStatus;
+import org.example.steamlib.common.dto.UserDto;
 import org.example.steamlib.common.service.GameService;
 import org.example.steamlib.server.api.RawgGameDetails;
 import org.example.steamlib.server.api.SteamApi;
@@ -10,6 +11,7 @@ import org.example.steamlib.server.api.SteamGameSummary;
 import org.example.steamlib.server.mapper.GameMapper;
 import org.example.steamlib.server.matching.GameMatcher;
 import org.example.steamlib.server.model.Game;
+import org.example.steamlib.server.model.LibraryEntry;
 import org.example.steamlib.server.model.User;
 import org.example.steamlib.server.repository.GameRepository;
 import org.example.steamlib.server.service.LibraryService;
@@ -18,6 +20,8 @@ import java.util.List;
 import java.util.Optional;
 
 public class GameServiceImpl implements GameService {
+    private static final String STEAM_ID64_PATTERN = "\\d{17}";
+
     private final SteamApi steamApi;
     private final GameMatcher matcher;
     private final LibraryService library;
@@ -29,6 +33,12 @@ public class GameServiceImpl implements GameService {
         this.matcher = matcher;
         this.library = library;
         this.games = games;
+    }
+
+    @Override
+    public UserDto ensureUser(String steamId) {
+        User user = library.ensureUser(validateSteamId(steamId));
+        return new UserDto(user.getId(), user.getUsername());
     }
 
     @Override
@@ -47,8 +57,8 @@ public class GameServiceImpl implements GameService {
 
     @Override
     public LibraryEntryDto addToLibrary(int userId, int gameId, LibraryStatus status) {
-        return GameMapper.toDto(library.addToLibrary(userId, gameId, status),
-                games.findById(gameId).orElse(null));
+        LibraryEntry entry = library.addToLibrary(userId, gameId, status);
+        return GameMapper.toDto(entry, games.findById(gameId).orElse(null));
     }
 
     @Override
@@ -62,35 +72,40 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
-    public void importSteamLibrary(String steamId) {
-        User user = library.ensureUser(steamId);
+    public UserDto importSteamLibrary(String steamId) {
+        User user = library.ensureUser(validateSteamId(steamId));
         List<SteamGameSummary> owned = steamApi.fetchOwnedGames(steamId);
 
-        // Шаг 1: быстро фиксируем факт «игра есть у юзера» — без сетевых запросов
-        for (SteamGameSummary s : owned) {
-            Game game = games.findBySteamAppId(s.steamAppId()).orElseGet(() -> {
-                Game g = new Game();
-                g.setTitle(s.title());
-                g.setSteamAppId(s.steamAppId());
-                return games.save(g);
-            });
+        int added = 0;
+        for (SteamGameSummary summary : owned) {
+            Game game = findOrCreate(summary);
             library.addToLibrary(user.getId(), game.getId(), LibraryStatus.BACKLOG);
+            added++;
         }
-
-        // Шаг 2: дозаполнение деталей — по каждой игре отдельно, сбой одной не роняет остальные
-        for (SteamGameSummary s : owned) {
-            games.findBySteamAppId(s.steamAppId()).ifPresent(this::ensureEnriched);
-        }
+        System.out.println("Импорт для steamId=" + steamId + ": найдено "
+                + owned.size() + " игр, добавлено " + added);
+        return new UserDto(user.getId(), user.getUsername());
     }
 
-    /** Игра без rawgId — детали ещё не подтянуты; пытаемся заматчить и долить. */
-    private void ensureEnriched(Game game) {
-        if (game.getRawgId() != null) return;
-        Optional<RawgGameDetails> details = matcher.match(
-                new SteamGameSummary(game.getSteamAppId(), game.getTitle()));
-        details.ifPresent(d -> {
-            GameMapper.applyDetails(game, d);
-            games.update(game);
-        });
+    /**
+     * Игра уже в базе (по appId) — берём её, нет — создаём и обогащаем деталями RAWG.
+     * Импорт идемпотентен: повторный вызов не дублирует записи.
+     */
+    private Game findOrCreate(SteamGameSummary summary) {
+        return games.findBySteamAppId(summary.steamAppId())
+                .orElseGet(() -> {
+                    Game game = new Game(summary.title());
+                    Optional<RawgGameDetails> details = matcher.match(summary);
+                    details.ifPresent(d -> GameMapper.applyDetails(game, d));
+                    return games.save(game);
+                });
+    }
+
+    private static String validateSteamId(String steamId) {
+        if (steamId == null || !steamId.matches(STEAM_ID64_PATTERN)) {
+            throw new IllegalArgumentException(
+                    "SteamID должен быть 17-значным числом (SteamID64), например 76561198000000000");
+        }
+        return steamId;
     }
 }

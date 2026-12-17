@@ -1,0 +1,42 @@
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# --- Maven ---
+target/
+# если появятся релизные артефакты от плагинов:
+release.properties
+# создаётся shade-плагином
+dependency-reduced-pom.xml
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+
+# --- Java ---
+*.class
+*.jar
+# но не исключай maven-wrapper, если он появится:
+!**/maven-wrapper*.jar
+
+# --- Логи и временные файлы ---
+*.log
+hs_err_pid*
+replay_pid*
+
+# --- ОС ---
+Thumbs.db
+.DS_Store
+
+# --- Файлы настроек ---
+application.properties
+
+# --- База данных H2 и логи сервера ---
+data/
+*.mv.db
+*.trace.db
+app-errors.log
+
+server/application.properties
+server/data/

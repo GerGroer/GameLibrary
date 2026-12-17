@@ -1,0 +1,13 @@
+# RAWG: https://rawg.io/apidocs
+rawg.api-key=
+
+# Steam Web API: https://steamcommunity.com/dev
+steam.api-key=
+
+# Сервер
+server.port=5555
+
+# База данных H2 (файл создаётся автоматически рядом с запуском)
+db.url=jdbc:h2:./data/steamlib
+db.user=sa
+db.password=
